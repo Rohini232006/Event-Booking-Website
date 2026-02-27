@@ -1,0 +1,27 @@
+import java.util.*;
+
+public class EventBookingMini {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Map<String,Integer> events = new HashMap<>(){{put("Concert",5); put("Movie",3); put("Workshop",2);}};
+        Map<String,Integer> bookings = new HashMap<>();
+
+        while(true){
+            System.out.println("\n1.View 2.Book 3.MyBookings 4.Exit");
+            int ch = sc.nextInt(); sc.nextLine();
+            if(ch==1) events.forEach((k,v)->System.out.println(k+" - Seats:"+v));
+            else if(ch==2){
+                System.out.print("Event name: "); String e=sc.nextLine();
+                if(events.containsKey(e)&&events.get(e)>0){
+                    events.put(e,events.get(e)-1);
+                    bookings.put(e,bookings.getOrDefault(e,0)+1);
+                    System.out.println("Booked 1 ticket for "+e);
+                } else System.out.println("Full or invalid!");
+            } else if(ch==3){
+                if(bookings.isEmpty()) System.out.println("No bookings!");
+                else bookings.forEach((k,v)->System.out.println(k+" - Tickets:"+v));
+            } else break;
+        }
+        sc.close();
+    }
+}
